@@ -1,0 +1,24 @@
+[Unit]
+Description=Lightroom Automation Daemon
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+# The user that will run the daemon.
+# IMPORTANT: Replace 'your_user' with the actual username.
+User=your_user
+
+# The full path to the Python executable in your virtual environment.
+# If not using a venv, this might be /usr/bin/python3
+# Example: /home/your_user/lightroom_automation/venv/bin/python
+ExecStart=/usr/bin/python3 /home/your_user/lightroom_automation/python_daemon/main.py
+
+# The working directory should be the script's location.
+# IMPORTANT: Replace with the actual path.
+WorkingDirectory=/home/your_user/lightroom_automation/python_daemon
+
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

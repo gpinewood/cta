@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.lightroom-automation.daemon</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <!-- IMPORTANT: Replace with the absolute path to your Python executable -->
+        <!-- e.g., /Users/your_user/lightroom_automation/venv/bin/python -->
+        <string>/usr/bin/python3</string>
+        <!-- IMPORTANT: Replace with the absolute path to the main.py script -->
+        <string>/Users/your_user/lightroom_automation/python_daemon/main.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <!-- IMPORTANT: Replace with the absolute path to the python_daemon directory -->
+    <string>/Users/your_user/lightroom_automation/python_daemon</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <!-- IMPORTANT: Replace with a path for your log file -->
+    <string>/Users/your_user/Library/Logs/com.lightroom-automation.daemon.log</string>
+
+    <key>StandardErrorPath</key>
+    <!-- IMPORTANT: Replace with a path for your error log file -->
+    <string>/Users/your_user/Library/Logs/com.lightroom-automation.daemon.err</string>
+</dict>
+</plist>
